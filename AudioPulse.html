@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Pulse – Spotify-style Music</title>
+    <link rel="stylesheet" href="spotify.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#" class="logo">
+                <img src="logo2.png" alt="Audio Pulse">
+                <span>Audio Pulse</span>
+            </a>
+            <nav class="nav-main">
+                <a href="#" class="nav-item active" data-page="home">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33z"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-page="search">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.533 1.279c-5.18 0-9.407 4.228-9.407 9.415s4.228 9.415 9.407 9.415 9.407-4.228 9.407-9.415c0-2.412-.846-4.823-2.256-6.704l4.94-5.185a.872.872 0 0 0 .227-.58.872.872 0 0 0-.227-.58.877.877 0 0 0-.632-.26.877.877 0 0 0-.631.26l-4.94 5.185a9.43 9.43 0 0 0-4.908-1.364zm0 1.744a7.674 7.674 0 0 1 7.663 7.671 7.674 7.674 0 0 1-7.663 7.671 7.674 7.674 0 0 1-7.663-7.671 7.674 7.674 0 0 1 7.663-7.671z"/></svg>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" data-page="library">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9.5 2.134A1 1 0 0 0 8 3v18a1 1 0 0 0 1.5.866l6-3.464a1 1 0 0 0 .5-.866V3a1 1 0 0 0-1.5-.866l-6 3.464z"/></svg>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+            <div class="nav-playlists">
+                <button class="create-playlist">
+                    <span class="icon-wrap">+</span>
+                    <span>Create Playlist</span>
+                </button>
+                <a href="#" class="playlist-item">Liked Songs</a>
+                <a href="#" class="playlist-item">Chill Mix</a>
+                <a href="#" class="playlist-item">Focus</a>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-nav">
+                    <button class="topbar-btn prev" aria-label="Go back"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M15.957 2.793a1 1 0 0 1 0 1.414L8.164 12l7.793 7.793a1 1 0 1 1-1.414 1.414L6.35 12l8.193-8.207a1 1 0 0 1 1.414 0z"/></svg></button>
+                    <button class="topbar-btn next" aria-label="Go forward"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M8.043 2.793a1 1 0 0 1 0 1.414L15.836 12 8.043 19.793a1 1 0 1 1 1.414-1.414L17.65 12 9.457 3.793a1 1 0 0 1-1.414 0z"/></svg></button>
+                </div>
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10.533 1.279c-5.18 0-9.407 4.228-9.407 9.415s4.228 9.415 9.407 9.415 9.407-4.228 9.407-9.415c0-2.412-.846-4.823-2.256-6.704l4.94-5.185a.872.872 0 0 0 .227-.58.872.872 0 0 0-.227-.58.877.877 0 0 0-.632-.26.877.877 0 0 0-.631.26l-4.94 5.185a9.43 9.43 0 0 0-4.908-1.364zm0 1.744a7.674 7.674 0 0 1 7.663 7.671 7.674 7.674 0 0 1-7.663 7.671 7.674 7.674 0 0 1-7.663-7.671 7.674 7.674 0 0 1 7.663-7.671z"/></svg>
+                    <input type="text" class="search-input" placeholder="What do you want to listen to?" maxlength="80">
+                </div>
+                <div class="user-menu">
+                    <button class="user-btn" aria-label="Account">Account</button>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <!-- Home view -->
+                <section class="view view-home" id="view-home">
+                    <h1 class="section-title">Good evening</h1>
+                    <div class="card-grid" id="quick-picks">
+                        <!-- Filled by JS from song list -->
+                    </div>
+                    <h2 class="section-title">Made for you</h2>
+                    <div class="card-grid">
+                        <button class="card card-large" data-playlist>
+                            <img src="albumbackground.jpg" alt="">
+                            <span>Mix of the day</span>
+                        </button>
+                        <button class="card card-large" data-playlist>
+                            <img src="background3.jpg" alt="">
+                            <span>Discover Weekly</span>
+                        </button>
+                        <button class="card card-large" data-playlist>
+                            <img src="musicimage.jpeg" alt="">
+                            <span>Release Radar</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Search view -->
+                <section class="view view-search hidden" id="view-search">
+                    <h1 class="section-title">Search</h1>
+                    <div class="search-categories">
+                        <button class="category-pill" data-filter="all">All</button>
+                        <button class="category-pill" data-filter="songs">Songs</button>
+                        <button class="category-pill" data-filter="playlists">Playlists</button>
+                    </div>
+                    <div class="search-results" id="search-results">
+                        <p class="search-hint">Search for songs, artists, or playlists above.</p>
+                    </div>
+                </section>
+
+                <!-- Library view -->
+                <section class="view view-library hidden" id="view-library">
+                    <h1 class="section-title">Your Library</h1>
+                    <div class="library-toolbar">
+                        <button class="library-filter active">Playlists</button>
+                        <button class="library-filter">Albums</button>
+                        <button class="library-filter">Artists</button>
+                    </div>
+                    <div class="song-table-wrap">
+                        <table class="song-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Album</th>
+                                    <th><span class="sr-only">Duration</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="library-songs">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Now playing bar -->
+        <footer class="now-playing">
+            <div class="now-playing-track">
+                <div class="track-artwork">
+                    <img id="now-artwork" src="musicimage.jpeg" alt="">
+                </div>
+                <div class="track-info">
+                    <a href="#" class="track-name" id="now-title">Select a song</a>
+                    <span class="track-artist" id="now-artist">Audio Pulse</span>
+                </div>
+                <button class="control-btn like" aria-label="Save to Liked">♡</button>
+            </div>
+            <div class="now-playing-controls">
+                <div class="controls-buttons">
+                    <button class="control-btn" id="btn-shuffle" aria-label="Shuffle">🔀</button>
+                    <button class="control-btn" id="btn-prev" aria-label="Previous">⏮</button>
+                    <button class="control-btn play-pause" id="btn-play" aria-label="Play">▶</button>
+                    <button class="control-btn" id="btn-next" aria-label="Next">⏭</button>
+                    <button class="control-btn" id="btn-repeat" aria-label="Repeat">🔁</button>
+                </div>
+                <div class="progress-wrap">
+                    <span class="time time-current" id="time-current">0:00</span>
+                    <input type="range" class="progress-bar" id="progress-bar" min="0" max="100" value="0" aria-label="Seek">
+                    <span class="time time-total" id="time-total">0:00</span>
+                </div>
+            </div>
+            <div class="now-playing-extra">
+                <button class="control-btn" id="btn-queue" aria-label="Queue">≡</button>
+                <div class="volume-wrap">
+                    <button class="control-btn" id="btn-mute" aria-label="Volume">🔊</button>
+                    <input type="range" class="volume-bar" id="volume-bar" min="0" max="100" value="80" aria-label="Volume">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+    <script src="spotify.js"></script>
+</body>
+</html>
